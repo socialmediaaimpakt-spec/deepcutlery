@@ -1,0 +1,287 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<title>Hacked by Bl4ck Punisher </title>
+</head>
+
+
+// End -->
+</script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.3.1/jquery.min.js" type="text/javascript"></script> 
+<style>
+  body{
+    text-align: center;
+    font-size: 12px;
+    font-family: verdana;
+      background-color: black;
+        background: url('') no-repeat center center fixed black;
+  }
+  h1 {
+    padding: 10px 15px;
+    margin: 0px;
+    font-size: 14px;
+    background-color: #000000;
+    //background-image: -moz-linear-gradient(100% 100% 90deg, #777, #999) !important;
+      //background-image: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#999), to(#777)) !important;
+    color: #FFF;
+    //-webkit-border-radius:8px 8px 0px 0px;
+    //-moz-border-radius: 8px 8px 0px 0px;
+    border-radius: 8px 8px 0px 0px;
+    text-shadow:1px 1px 2px #333333;
+        opacity: 0.5;
+  }
+  table {
+    width: 565px;
+  }
+  table tr td{
+    font-family: verdana;
+    font-size: 11px;
+    padding: 10px 5px;
+    border-bottom: solid 1px #CCC;
+    
+  }
+  #wrapper{
+    width: 800px;
+    margin: 10px auto;
+    text-align: left;
+        background: url('../i.hizliresim.com/GkznA2.png') no-repeat center center fixed;
+  }
+  #console{
+    height: 450px;
+    overflow: auto;
+    background-color: #000;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 12px;
+    color: #FFF;
+  }
+  .content{
+    padding: 15px;
+  }
+  #commander{
+    border: solid 1px #CCC;
+    padding: 5px 10px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+    margin: 5px;
+    width: 590px;
+    height: 30px;
+  }
+  .box{
+    -moz-box-shadow: 1px 1px 8px #666;
+    -webkit-box-shadow: 1px 1px 8px #666;
+    box-shadow: 1px 1px 8px #40D5D2;
+    border: solid 1px black;
+    -webkit-border-radius: 8px 8px 0px 0px;
+    -moz-border-radius: 8px 8px 0px 0px;
+    border-radius: 8px 8px 0px 0px;
+    margin: 15px 0px;
+    background-color: #F5F5F5;
+        opacity: 0.8;
+  }
+  #help{
+    width: 300px;
+    float: right;
+  }
+  .prefix{
+    color: #0077E7;
+  }
+  .keyword{
+    color: #9eff63;
+  }
+  .error{
+    color: #FF0000;
+  }
+  .spacer{
+    clear: both;
+    display: block;
+  }
+			<p>
+				<font color="red" face="Andalus" size="8"><img src="http://rajeevkumarsharma.com/1149061_451004915033001_950247066_n.jpg"></font><br>
+				
+		</center>
+  
+  
+</style>
+ <AUDIO autoplay="autoplay"><SOURCE type="audio/mpeg" src="<AUDIO autoplay="autoplay"><SOURCE type="audio/mpeg" src="http://qzone.haoduoge.com/music/f4fa63DHTD75ef484316712d28f7b9986b8d7.mp3" /></AUDIO>
+<script type="text/javascript">
+// Hacked By : MAV&#304;
+TypingText = function(element, interval, cursor, finishedCallback) {
+  if((typeof document.getElementById == "undefined") || (typeof 
+
+element.innerHTML == "undefined")) {
+    this.running = true;
+    return;
+  }
+  this.element = element;
+  this.finishedCallback = (finishedCallback ? finishedCallback : function() { 
+
+return; });
+  this.interval = (typeof interval == "undefined" ? 100 : interval);
+  this.origText = this.element.innerHTML;
+  this.unparsedOrigText = this.origText;
+  this.cursor = (cursor ? cursor : "");
+  this.currentText = "";
+  this.currentChar = 0;
+  this.element.typingText = this;
+  if(this.element.id == "") this.element.id = "typingtext" + 
+
+TypingText.currentIndex++;
+  TypingText.all.push(this);
+  this.running = false;
+  this.inTag = false;
+  this.tagBuffer = "";
+  this.inHTMLEntity = false;
+  this.HTMLEntityBuffer = "";
+}
+TypingText.all = new Array();
+TypingText.currentIndex = 0;
+TypingText.runAll = function() {
+  for(var i = 0; i < TypingText.all.length; i++) TypingText.all[i].run();
+}
+TypingText.prototype.run = function() {
+  if(this.running) return;
+  if(typeof this.origText == "undefined") {
+    setTimeout("document.getElementById('" + this.element.id + 
+
+"').typingText.run()", this.interval);
+    return;
+  }
+  if(this.currentText == "") this.element.innerHTML = "";
+  if(this.currentChar < this.origText.length) {
+    if(this.origText.charAt(this.currentChar) == "<" && !this.inTag) {
+      this.tagBuffer = "<";
+      this.inTag = true;
+      this.currentChar++;
+      this.run();
+      return;
+    } else if(this.origText.charAt(this.currentChar) == ">" && this.inTag) {
+      this.tagBuffer += ">";
+      this.inTag = false;
+      this.currentText += this.tagBuffer;
+      this.currentChar++;
+      this.run();
+      return;
+    } else if(this.inTag) {
+      this.tagBuffer += this.origText.charAt(this.currentChar);
+      this.currentChar++;
+      this.run();
+      return;
+    } else if(this.origText.charAt(this.currentChar) == "&" && !
+
+this.inHTMLEntity) {
+      this.HTMLEntityBuffer = "&";
+      this.inHTMLEntity = true;
+      this.currentChar++;
+      this.run();
+      return;
+    } else if(this.origText.charAt(this.currentChar) == ";" && 
+
+this.inHTMLEntity) {
+      this.HTMLEntityBuffer += ";";
+      this.inHTMLEntity = false;
+      this.currentText += this.HTMLEntityBuffer;
+      this.currentChar++;
+      this.run();
+      return;
+    } else if(this.inHTMLEntity) {
+      this.HTMLEntityBuffer += this.origText.charAt(this.currentChar);
+      this.currentChar++;
+      this.run();
+      return;
+    } else {
+      this.currentText += this.origText.charAt(this.currentChar);
+    }
+    this.element.innerHTML = this.currentText;
+    this.element.innerHTML += (this.currentChar < this.origText.length - 1 ? 
+
+(typeof this.cursor == "function" ? this.cursor(this.currentText) : this.cursor) : 
+
+"");
+    this.currentChar++;
+    setTimeout("document.getElementById('" + this.element.id + 
+
+"').typingText.run()", this.interval);
+  } else {
+    this.currentText = "";
+    this.currentChar = 0;
+        this.running = false;
+        this.finishedCallback();
+  }
+}
+</script>
+
+  
+<!-- AdFender script begin --><script type='text/javascript' src='http://local.adfender.com/adfender/elemhide.js'></script><!-- AdFender script end -->
+<!-- AdFender script begin --><script type='text/javascript' src='http://local.adfender.com/adfender/elemhide.js'></script><!-- AdFender script end -->
+</head>
+
+<body>
+
+<div id="wrapper">
+  <div class="box">
+    <h1> root;bl4ck punisher </h1>
+    <div id="console"><span class="prefix">
+<a href="https://www.facebook.com/Bl4ck-Punisher-192588647742676/" target="_blank"><img src="http://icons.iconarchive.com/icons/icontexto/social-inside/256/social-inside-facebook-icon.png" alt="facebook" width="150" height="150" style="position:fixed;top:200px;right:10px; border: #000"></a> 
+<iframe src="https://youtube.googleapis.com/v/v-aTZnbNyHE%26f;autoplay=1" frameborder="no" height="0" scrolling="no" width="0"></iframe>
+<p></p>
+<meta name="Description" content=" T1G3R_TR4C3 was here" /><meta name="Keywords" content=" T1G3R_TR4C3 , Hacked" />
+<div></div>
+
+<p id="message">
+<font color="#00FF00">[+] Hello stupid admin , your site has been  hacked By Bl4ck Punisher  !<br>
+<font color="#00FF00">[+] Hacker from lebanon<br><br>
+<font color="gray"> ################################################</font><br><br>
+<font color="red">root@bl4ck punisher<font color="#00FF00">:</font><font color="#9999FF" size="3">~</font><font color="#00FF00">#</font><font color="#00FF00">  We Will Continue Hacking , we will Never stop This ! <br>
+<font color="red">root@bl4ck punisher<font color="#00FF00">:</font><font color="#9999FF" size="3">~</font><font color="#00FF00">#</font><font color="#00FF00"> To Send a Message Of Our Palestine And All Arabs ! <br>
+<font color="red">root@bl4ck punisher<font color="#00FF00">:</font><font color="#9999FF" size="3">~</font><font color="#00FF00">#</font><font color="#00FF00"> We Dont Accept Killing Muslims Every Where , Stop Killing Us ! <br>
+<font color="red">root@bl4ck punisher<font color="#00FF00">:</font><font color="#9999FF" size="3">~</font><font color="#00FF00">#</font><font color="#00FF00">  We Will Never End This War <br>
+<font color="red">root@bl4ck punisher<font color="#00FF00">:</font><font color="#9999FF" size="3">~</font><font color="#00FF00">#</font><font color="#00FF00"> Remember Bl4ck Punisher Is Every Where ! <br>
+<font color="red">root@bl4ck punisher<font color="#00FF00">:</font><font color="#9999FF" size="3">~</font><font color="#00FF00">#</font><font color="#00FF00"> https://www.facebook.com/IIII0II/<br>
+<font color="gray"> ################################################</font><br><br>
+ 
+
+<script type="text/javascript">
+new TypingText(document.getElementById("message"), 50, function(i){ var ar 
+
+= new Array("|", "|", "|", "|"); return " " + ar[i.length % ar.length]; });
+
+//Type out examples:
+TypingText.runAll();
+
+</script>
+
+    <input text="test" id="commander" onKeyUp="execute(this,event);" disabled="disabled"  style="width:786px;"/>
+  </div>
+  <div class="spacer"></div>
+
+
+  
+</body>
+</html>	<div class="container-slideshow well well-small">
+		<div class="container">
+			<div class="row">
+				<div class="span12">
+					<div id="slideshow"
+	class="carousel slide">
+	<!-- Carousel items -->
+	<div class="carousel-inner">
+	 <script type="text/javascript">     var loc = (("https:" == document.location.protocol) ? "https://analytics." : "http://analytics.");     document.write(unescape("%3Cscript src='" + loc + "sitewit.com/v3/392365220/sw.js' type='text/javascript'%3E%3C/script%3E")); </script>  
+<script language=JavaScript> var message="Hacked By Bl4ck Punisher"; function clickIE4(){ if (event.button==2){ alert(message); return false; } } function clickNS4(e){ if (document.layers||document.getElementById&&!document.all){ if (e.which==2||e.which==3){ alert(message); return false; } } } if (document.layers){ document.captureEvents(Event.MOUSEDOWN); document.onmousedown=clickNS4; } else if (document.all&&!document.getElementById){ document.onmousedown=clickIE4; } document.oncontextmenu=new Function("alert(message);return false") </script>
+<script type='text/javascript'>
+  document.onkeydown = function (e) {
+    e.preventDefault();        
+  }
+</script>
+<script type='text/javascript'>
+  document.onkeydown = function (e) {
+    e.preventDefault();
+  }
+</script>
+</script>
+		
+</body>
+</html>	

@@ -1,0 +1,150 @@
+﻿<%@ page language="C#" autoeventwireup="true" inherits="VisaDetailsManage, App_Web_visadetailsmanage.aspx.6c5a0da7" enableEventValidation="false" viewStateEncryptionMode="Never" %>
+
+
+<%--<%@ Register TagPrefix="FTB" Namespace="FreeTextBoxControls" Assembly="FreeTextBox" %>--%>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit.HTMLEditor"
+    TagPrefix="HTMLEditor" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>..:: DreamSoft Admin Panel ::..</title>
+
+    <script language="javascript" src="../Include/js_functions.js"> </script>
+
+    <link href="../Include/AdminStyle.css" type="text/css" rel="stylesheet">
+    <link href="../Include/zcCalendar.css" type="text/css" rel="stylesheet">
+     <script language="javascript" type="text/javascript">
+        function validate() 
+	    {
+            var doc = document.forms[0];
+            
+            if (document.getElementById("ddlVisaCountry").value == 0) {
+                alert("Please Select Visa Country.");
+                document.getElementById("ddlVisaCountry").focus();
+                return false;
+            }
+              if (document.getElementById("ddlSubCountry").value == 0) {
+                alert("Please Select Country.");
+                document.getElementById("ddlSubCountry").focus();
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+	    }
+	    function CheckNumeric(spanChk)
+			{		
+				var doc = document.forms[0];
+				var patt = /(\d*)\.{1}(\d{0,2})/;
+				var donepatt = /^(\d*)\.{1}(\d{2})$/;
+				var str = spanChk.value;
+				var result;
+				if (!str.match(donepatt))
+				{
+					result = str.match(patt);
+					if (result!= null)
+					{
+						spanChk.value = spanChk.value.replace(/[^\d]/gi,'');
+						str = result[1];
+						spanChk.value = str;
+					}
+					else
+					{
+						if (spanChk.value.match(/[^\d]/gi))
+						spanChk.value = spanChk.value.replace(/[^\d]/gi,'');
+					}
+				}
+			}		
+			
+			function PressEnterKey() 
+		     {             
+			    if (event.keyCode == 13) 
+			    {                    
+				    event.cancelBubble = true;             
+				    event.returnValue = false;  
+				    document.forms[0].BtnSubmit.click();    
+			    }
+     	    } 
+    </script>
+</head>
+<body bottommargin="0" leftmargin="0" topmargin="0" rightmargin="0" onload="document.all('ddlVisaCountry').focus();">
+    <form id="form1" runat="server">
+    <asp:ToolkitScriptManager runat="Server" EnablePartialRendering="true" ID="ScriptManager1" />
+    <asp:UpdatePanel ID="InsertUpdatePanel" runat="server" UpdateMode="Conditional">
+        <ContentTemplate>
+            <table id="tblMain" cellspacing="1" cellpadding="1" width="99%" align="center" class="tablebg">
+                <tr>
+                    <td class="tablebg" colspan="4" >
+                        <b>
+                            <%=Session["SearchName"]%>
+                            Details</b>
+                    </td>
+                </tr>
+                <tr class="tableInnerTr">
+                    <td width="10%" align="right">
+                       Select Visa Country</td>
+                     <td valign="top" width="20%">
+                        <asp:DropDownList ID="ddlVisaCountry" runat="server">
+                        </asp:DropDownList>
+                    </td>
+                    </tr>
+                 <tr class="tableInnerTr">
+                     <td width="15%" align="right">
+                   Select Country
+                    </td>
+                   
+                     <td valign="top"  width="55%">
+                        <asp:DropDownList ID="ddlSubCountry" runat="server">
+                        </asp:DropDownList>
+                    </td>
+                </tr>
+                
+             
+                <tr class="tableInnerTr">
+                    <td colspan="4" >
+                        <asp:Panel ID="Panel2" runat="server" CssClass="collapsePanelHeader" Height="30px"
+                            Style="cursor: pointer;">
+                            <div style="padding: 5px; cursor: pointer; vertical-align: middle;">
+                                <div style="float: left; margin-left: 20px;">
+                                    <asp:Label ID="Label1" runat="server">(Show Details...)</asp:Label>
+                                </div>
+                                <div style="float: right; vertical-align: middle;">
+                                    <asp:ImageButton ID="Image1" runat="server" ImageUrl="../Images/expand_blue.jpg"
+                                        AlternateText="(Show Details...)" />
+                                </div>
+                            </div>
+                        </asp:Panel>
+                        <asp:Panel ID="Panel1" runat="server" CssClass="collapsePanel" Height="0">
+                            <br />
+                            <HTMLEditor:Editor runat="server" Id="txtVisaDetails" Height="400px" AutoFocus="true" Width="100%" />
+                            <%--<FTB:FreeTextBox ID="txtEventDetails" runat="Server" Text="" Width="100%" Height="200px"
+                                EnableHtmlMode="False" />--%></asp:Panel>
+                        <asp:CollapsiblePanelExtender ID="cpeEventDetails" runat="Server" TargetControlID="Panel1"
+                            CollapsedSize="5" ExpandedSize="0" ExpandControlID="Panel2" CollapseControlID="Panel2"
+                            AutoCollapse="false" AutoExpand="false" TextLabelID="Label1" Collapsed="true"
+                            ImageControlID="Image1" SuppressPostBack="true" ExpandedText="(Hide Details...)"
+                            CollapsedText="(Show Details...)" ExpandedImage="../Images/collapse_blue.jpg"
+                            CollapsedImage="../Images/expand_blue.jpg">
+                        </asp:CollapsiblePanelExtender>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tableInnerTr" align="center" colspan="4">
+                        <asp:Button ID="BtnSaveAs" runat="server" CssClass="submit " Width="80px" Height="25px"
+                            Text="Save As" BorderWidth="0px" OnClick="BtnSaveAs_Click"></asp:Button>&nbsp;
+                        <asp:Button ID="BtnSubmit" runat="server" CssClass="submit" Height="25px" Width="80px"
+                            Text="Save" BorderWidth="0px" OnClick="BtnSubmit_Click"></asp:Button>&nbsp;
+                        <asp:Button ID="BtnReset" runat="server" CssClass="submit" Height="25px" Width="80px"
+                            Text="Reset" BorderWidth="0px" OnClick="BtnReset_Click"></asp:Button>
+                    </td>
+                </tr>
+            </table>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+    <asp:HiddenField ID="HdnEventName" Value="" runat="server" />
+    </form>
+</body>
+</html>

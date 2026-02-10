@@ -1,0 +1,142 @@
+﻿
+.tabCont
+{
+	font-size: 15px;
+	text-transform: none;
+	color: #000;
+	text-align: left;
+	vertical-align: middle;
+	cursor:pointer;
+	
+}
+
+.tabCont .ajax__tab_header
+{
+	font-family: verdana,tahoma,helvetica;
+	font-size: 11px;
+	background: url(../Images/TabControls/tab-line.gif) repeat-x bottom;
+
+}
+.tabCont .ajax__tab_outer
+{
+	padding-right: 4px;
+	background: url(../Images/TabControls/tab-right.gif) no-repeat right;
+	height: 21px;
+}
+.tabCont .ajax__tab_inner
+{
+	padding-left: 3px;
+	background: url(../Images/TabControls/tab-left.gif) no-repeat;
+}
+.tabCont .ajax__tab_tab
+{
+	height: 21px;
+	padding: 4px;
+	margin: 0px;
+	background: url(../Images/TabControls/tab.gif) repeat-x;
+}
+.tabCont .ajax__tab_hover .ajax__tab_outer
+{
+	cursor: pointer;
+	background: url(../Images/TabControls/tab-hover-right.gif) no-repeat right;
+}
+.tabCont .ajax__tab_hover .ajax__tab_inner
+{
+	cursor: pointer;
+	background: url(../Images/TabControls/tab-hover-left.gif) no-repeat;
+}
+.tabCont .ajax__tab_hover .ajax__tab_tab
+{
+	cursor: pointer;
+	background: url(../Images/TabControls/tab-hover.gif) repeat-x;
+}
+.tabCont .ajax__tab_active .ajax__tab_outer
+{
+	background: url(../Images/TabControls/tab-active-right.gif) no-repeat right;
+}
+.tabCont .ajax__tab_active .ajax__tab_inner
+{
+	background: url(../Images/TabControls/tab-active-left.gif) no-repeat;
+}
+.tabCont .ajax__tab_active .ajax__tab_tab
+{
+	background: url(../Images/TabControls/tab-active.gif) repeat-x;
+}
+.tabCont .ajax__tab_disabled
+{
+	color: #A0A0A0;
+}
+.tabCont .ajax__tab_body
+{
+	font-family: verdana,tahoma,helvetica;
+	font-size: 10pt;
+	border: 1px solid #999999;
+	border-top: 0;
+	padding: 2px;
+	background-color: Transparent; /*background-color: #f1f1f1;*/
+	margin: 0px;
+}
+/* Help------*/
+
+
+.help-header-bg
+{
+	background-color: #80cff2;
+}
+
+.help-Moduletext
+{
+	color: #000000;
+	font-weight: bold;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+}
+.help-Menutext
+{
+	color: #000000;
+	font-weight: bold;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+}
+.help-font
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #333333;
+	text-align: left;
+}
+.autocomplete_completionListElement
+{
+	visibility: hidden;
+	margin: 0px !important;
+	background-color: inherit;
+	color: black;
+	border: solid 1px gray;
+	cursor: pointer;
+	text-align: left;
+	list-style-type: none;
+	font-family: Verdana;
+	font-size: 11px;
+	padding: 0;
+	
+}
+/* AutoComplete highlighted item */.autocomplete_highlightedListItem
+{
+	background-color: #ffff99;
+	color: black;
+	padding: 1px;
+}
+/* AutoComplete item */.autocomplete_listItem
+{
+	background-color: window;
+	color: windowtext;
+	padding: 1px;
+}
+
+.tabCont .ajax__htmleditor_editor_editpanel
+{
+	width:980px;
+
+}
+

@@ -1,0 +1,62 @@
+/* ######### CSS for Shade Tabs. Remove if not using ######### */
+
+.shadetabs{
+padding: 2px 0;
+margin-left: 5px;
+margin-top: 1px;
+margin-bottom: 1px;
+font: 11px Tahoma;
+list-style-type: none;
+text-align: left; /*set to left, center, or right to align the menu as desired*/
+}
+
+.shadetabs li{
+display: inline;
+margin: 0;
+}
+
+.shadetabs li a{
+text-decoration: none;
+position: relative;
+z-index: 1;
+padding: 3px 8px;
+margin-right: 3px;
+border:0px;
+color: #fff;
+background: #0099FF;
+height:39px;
+}
+
+.shadetabs li a:visited{
+color: #dc1f3b;
+}
+
+.shadetabs li a:hover{
+color: #ffffff;
+background:#FF0000;
+}
+
+.shadetabs li a.selected{ /*selected main tab style */
+position: relative;
+top: 0px;
+color: #ffffff;
+}
+
+.shadetabs li a.selected{ /*selected main tab style */
+background:#FF0000;
+border-bottom-color: white;
+}
+
+.shadetabs li a.selected:hover{ /*selected main tab style */
+text-decoration: none;
+}
+
+.tabcontent{
+display:none;
+}
+
+@media print {
+.tabcontent {
+display:block !important;
+}
+}

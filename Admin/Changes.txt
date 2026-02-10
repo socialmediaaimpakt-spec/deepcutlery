@@ -1,0 +1,90 @@
+Changes in AdminPanel
+
+1) Proc CategoryManage                   -----------Related To Bonton
+2) Proc [CategorySearch]                       -----------Related To Bonton
+3)proc  CategoryMasterPopulate                     -----------Related To Bonton
+4)proc  [SubCategorySearch]                              -----------Related To Bonton
+                          
+-------------------------------------------------------------------------------------------------------------
+
+6) CategoryMasterPopulate   4/11/2011
+7) BrandMasterPopulate   4/11/2011
+8) CurrencyMasterPopulate   4/11/2011
+9) UnitMasterPopulate   4/11/2011
+
+
+
+
+Tables
+CategroyMaster -- New Column[CategoryType]
+
+MemberActSearch  ---QueryString Type  -------  [SMTYPE] ---> ProjectSearch
+EmailTemplateMaster
+Addonmaster   ---- > Column Added ---Addondisplay
+
+Procedures   ------>2ndJan2011
+1) EmailTemplateView
+2) EmailTemplateManage
+3) EmailTemplatePopulate
+4) SMTPAddressPopulate
+5) EmailTemplateSearch
+6) MemberTypeView
+
+
+Procedures updated in the Dreamsoftweb
+1)AddOnStatusUpdate
+2)MemberAddonSearch
+3)MemberAddOnStatusUpdate
+4)dbo.GetAddonDetailsStatus --- Function
+
+
+----------------------------17thJan2012
+Project search
+
+../Management/MemberManage.aspx?Type=UP&gender=No&Login=No&Passwd=No&Company=No&Address=No&Country=Yes&State=Yes&City=Yes&Pincode=No&Tel=Yes&Mobile=No&Fax=No&Email=No&DOB=No
+
+----------------------------------------------
+
+
+
+-------------- 27-Feb-2013 -------
+
+Changes
+
+1) VProductSearch [Modified]
+2) New Proc - Product CategoryPopulate
+3) ProjectSearch (ProductSearch)
+
+
+
+--- Serial No.Manage
+
+Project Search Table -- >Product Search - Search Query (Product CatId)
+ProductSearch Procedure
+SerailNoMange Procedure
+
+-----------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

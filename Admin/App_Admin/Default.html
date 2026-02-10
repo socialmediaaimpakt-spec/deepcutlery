@@ -1,0 +1,95 @@
+<html>
+<head>
+    <title>..:: DreamSoft Admin Panel ::..</title>
+    <meta name="GENERATOR" content="Microsoft Visual Studio .NET 7.1">
+    <script type="text/javascript">
+             function ShowMenuPin()
+             {
+                 var cSidePin = document.getElementById("imgSideMenuPin").getAttribute("alt");
+                 if (cSidePin == "PinUp")
+                 { 
+                    document.getElementById("imgSideMenuPin").setAttribute("src","../Images/PinUpBar.jpg");
+                 }
+                 else
+                 {
+                    document.getElementById("imgSideMenuPin").setAttribute("src","../Images/PinOutBar.jpg");
+                 }
+             }    
+             function SideMenuPin()
+             {
+                 var cSidePin = document.getElementById("imgSideMenuPin").getAttribute("alt");
+                 if (cSidePin == "PinOut")
+                 { 
+                    document.getElementById("imgSideMenuPin").setAttribute("alt","PinUp");
+                    document.getElementById("imgSideMenuPin").setAttribute("src","../Images/PinUpBar.jpg");
+                 }
+                 else
+                 {
+                    document.getElementById("imgSideMenuPin").setAttribute("alt","PinOut");
+                    document.getElementById("imgSideMenuPin").setAttribute("src","../Images/PinOutBar.jpg");
+                 }
+                 var framesetDetail = document.getElementById("framesetDetail");
+                 framesetDetail.focus();
+             }    
+             function ShowMe()
+             {
+                var Obj = document.getElementById("framesetSub");
+                Obj.cols="181,*";
+
+                var Obj2 = document.getElementById("frmLeftMenu");
+                if (Obj2.src!="LeftMenu.aspx")
+                {
+                    Obj2.src="LeftMenu.aspx";
+                }
+
+             }
+            
+             function HideMe()
+             {
+                var cSidePin = document.getElementById("imgSideMenuPin").getAttribute("alt");
+                if (cSidePin == "PinOut")
+                { 
+                    var Obj = document.getElementById("framesetSub");
+                    Obj.cols="40,*";
+                    var Obj2 = document.getElementById("frmLeftMenu");
+                    if (Obj2.src!="SideMenu.aspx")
+                    {
+                        Obj2.src="SideMenu.aspx";
+                    }
+                }
+             }
+             
+             function ChangeCursor(f)
+             {
+                f.style.cursor = "hand";
+             }
+    </script>
+</head>
+<frameset id="framesetMain" rows="100%" border="0"  framespacing="0" frameborder="0" runat="server">
+    <frameset id="framesetSub" cols="181,*" border="0" frameborder="0" border="0" framespacing="0">
+        <frameset id="framesetPin" rows="60,*" >
+            <frame name="frmPin" id="imgSideMenuPin" marginheight="0" marginwidth="0"  frameborder="0"  src="../Images/PinUpBar.jpg"  scrolling="no"   >
+            <frame name="LeftMenu" id="frmLeftMenu"  src="LeftMenu.aspx" frameborder="0" scrolling="auto"  >
+        </frameset>
+        
+        <frameset id="framesetDetail" rows="62,30,44,*" border="0" frameborder="0" border="0" framespacing="0">
+         <frame src="AppTOP.aspx" name="top" frameborder="0" height="60" marginheight="0"
+        marginwidth="0" scrolling="no" runat="server">
+            <frame name="subMenu" src="SubMenu.aspx" scrolling="no" frameborder="0" valign="top">
+            <frame name="Toolbar" src="ToolbarEmpty.aspx" scrolling="no" frameborder="0" valign="top">
+            <frame name="Details" src="AppDetail.aspx" scrolling="yes" frameborder="0" >
+        </frameset>
+        
+    </frameset>
+<noframes>
+    <body >
+        <p>
+            This page uses frames, but your browser doesn't support them.</p>
+    </body>
+</noframes>
+</frameset>
+<!--name="frmPin onmouseover="ChangeCursor(this)" onfocus="SideMenuPin()" src="../Images/PinUpBar.jpg" alt="PinUp""-->
+<!--  <frame name="LeftMenu" id="frmLeftMenu"  src="LeftMenu.aspx" frameborder="0" scrolling="auto" onmouseover="ShowMe()"  >
+onmouseover="HideMe()"
+-->
+</html>

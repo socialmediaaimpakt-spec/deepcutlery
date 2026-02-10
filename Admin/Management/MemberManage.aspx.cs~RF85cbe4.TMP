@@ -1,0 +1,596 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.Data.SqlClient;
+
+public partial class Admin_Management_MemberManage : System.Web.UI.Page
+{
+    GeneralFunction ObjFunctions = new GeneralFunction();
+    PopulateDropDown FillCombo = new PopulateDropDown();
+    string PgAccess = "";
+    Int64 PID;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        PgAccess = Request.QueryString["PgAccess"].ToString();
+        string PgRead = PgAccess.Substring(0, 1);
+        string PgWrite = PgAccess.Substring(1, 1);
+        string PgEdit = PgAccess.Substring(2, 1);
+        string PgDelete = PgAccess.Substring(3, 1);
+        Session["PgAccess"] = PgAccess;
+
+        BtnSubmit.Attributes.Add("onClick", "return validate();");
+        BtnSaveAs.Attributes.Add("onClick", "return validate();");
+        txtPinCode.Attributes.Add("onkeyup", "return CheckGridPageSize(this);");
+        txtMobile.Attributes.Add("onkeyup", "return CheckGridPageSize(this);");
+        txtTelNo.Attributes.Add("onkeyup", "return CheckGridPageSize(this);");
+
+        if (Convert.ToString(Session["REFMSG"]) != "")
+        {
+            ObjFunctions.AlertUser(Session["REFMSG"].ToString(), Page);
+            Session["REFMSG"] = "";
+        }
+        try
+        {
+            ObjFunctions.UpdateUserLogMaster(Convert.ToInt16(Session["UserId"]), Request.ServerVariables["REMOTE_HOST"].ToString(), "a");
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+        }
+        DisplayAddOnField();
+        if (IsPostBack)
+        {
+            txtDOB.Text = Request.Form["txtDOB"];
+            txtPassword.Attributes.Add("value", Request.Form["txtPassword"]);
+            //txtConfirmPassword.Attributes.Add("value", Request.Form["txtConfirmPassword"]);
+        }
+        if (!IsPostBack)
+        {
+            BtnSaveAs.Visible = false;
+            FillCombo.FillDropDown("CountryMasterPopulate", "CountryStatus@TINYINT@0=0", cmbCountry, "Country Name");
+          
+            if (cmbCountry.Items.Count <= 2)
+            {
+                cmbCountry_SelectedIndexChanged(null, null);
+            }
+
+            if (Request.QueryString["MODE"] == "EDIT")
+            {
+                EditMode();
+            }
+            if (PgEdit == "0" && Request.QueryString["MODE"] == "EDIT")
+                BtnSubmit.Enabled = false;
+            else if (PgWrite == "0")
+            {
+                BtnSubmit.Enabled = false;
+                BtnSaveAs.Visible = false;
+            }
+
+            if (Convert.ToString(Request.QueryString["DOB"]) == "No" && Request.QueryString["DOB"] != null)
+            {
+                pnlDOB.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["gender"]) == "No" && Request.QueryString["Gender"] != null)
+            {
+                pnlGender.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Login"]) == "No" && Request.QueryString["Login"] != null)
+            {
+                trLogin.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Passwd"]) == "No" && Request.QueryString["Passwd"] != null)
+            {
+                trpaswd.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Company"]) == "No" && Request.QueryString["Company"] != null)
+            {
+                trCompany.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Address"]) == "No" && Request.QueryString["Address"] != null)
+            {
+                trAddress.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Country"]) == "No" && Request.QueryString["Country"] != null)
+            {
+                trCountry.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["State"]) == "No" && Request.QueryString["State"] != null)
+            {
+                trState.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["City"]) == "No" && Request.QueryString["City"] != null)
+            {
+                trCity.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Pincode"]) == "No" && Request.QueryString["Pincode"] != null)
+            {
+                trPincode.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Tel"]) == "No" && Request.QueryString["Tel"] != null)
+            {
+                trTel.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Mobile"]) == "No" && Request.QueryString["Mobile"] != null)
+            {
+                trMobile.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Fax"]) == "No" && Request.QueryString["Fax"] != null)
+            {
+                trFax.Visible = false;
+            }
+            if (Convert.ToString(Request.QueryString["Email"]) == "No" && Request.QueryString["Email"] != null)
+            {
+                trEmail.Visible = false;
+            }
+            //ProjectSearch Table( ../Management/MemberManage.aspx?Type=UP&gender=No&Login=No&Passwd=No&Company=No&Address=No&Country=Yes&State=Yes&City=Yes&Pincode=No&Tel=Yes&Mobile=No&Fax=No&Email=No&DOB=No)
+            if (Convert.ToString(Request.QueryString["DynamicLabelType"].ToUpper()) == "MML" && Request.QueryString["DynamicLabelType"] != null)
+            {
+                FormLabel();
+            }
+        }
+    }
+    private void DisplayAddOnField()
+    {
+        string html1 = "";
+        string html2 = "";
+        DataLayer DAL = new DataLayer();
+        DataSet DS = new DataSet();
+        SqlParameter[] SQLP = new SqlParameter[2];
+        SQLP[0] = new SqlParameter("@LanguageId", SqlDbType.TinyInt);
+        SQLP[0].Value = Convert.ToInt16(Session["LanguageId"]);
+        SQLP[1] = new SqlParameter("@AddonType", SqlDbType.VarChar, 3);
+        SQLP[1].Value = Request.QueryString["Type"].ToString();
+        try
+        {
+            DS = DAL.GetDataSet("AddOnMasterDisplay", SQLP);
+            if (DS.Tables[0].Rows.Count > 0)
+            {
+                pnlControl.Controls.Clear();
+                HdnCount.Value = Convert.ToString(DS.Tables[0].Rows.Count);
+                TextBox[] txt = new TextBox[DS.Tables[0].Rows.Count];
+                DropDownList[] cmb = new DropDownList[DS.Tables[0].Rows.Count];
+                for (int i = 0; i < DS.Tables[0].Rows.Count; i++)
+                {
+                    Literal lit1 = new Literal();
+                    Literal lit2 = new Literal();
+                    html1 = "";
+                    if (DS.Tables[0].Rows[i]["AddonDisplay"].ToString() == "1")
+                        html1 = html1 + "<tr  class='tableInnerTr' style='display:none'>";
+                    else
+                        html1 = html1 + "<tr  class='tableInnerTr' >";
+                    html1 = html1 + " <td width='20%' valign='middle' align='right'>";
+                    if (DS.Tables[0].Rows[i]["AddonValidation"].ToString() == "Y")
+                        html1 = html1 + DS.Tables[0].Rows[i]["AddonLabel"].ToString() + "*&nbsp;</td>";
+                    else
+                        html1 = html1 + DS.Tables[0].Rows[i]["AddonLabel"].ToString() + "&nbsp;</td>";
+
+                    html1 = html1 + " <td valign='top' width='80%'>";
+                    lit1.Text = html1;
+                    pnlControl.Controls.Add(lit1);
+                    if (DS.Tables[0].Rows[i]["AddonDataType"].ToString() == "TT" || DS.Tables[0].Rows[i]["AddonDataType"].ToString() == "TN")
+                    {
+                        txt[i] = new TextBox();
+                        txt[i].ID = "ObjAddOn_" + i.ToString();
+                        txt[i].Attributes.Add("DataType", DS.Tables[0].Rows[i]["AddonDataType"].ToString());
+                        txt[i].Attributes.Add("Validation", DS.Tables[0].Rows[i]["AddonValidation"].ToString());
+                        txt[i].Attributes.Add("Label", DS.Tables[0].Rows[i]["AddonLabel"].ToString());
+                        if (Convert.ToInt32(DS.Tables[0].Rows[i]["AddOnWidth"]) > 0)
+                            txt[i].Width = Convert.ToInt32(DS.Tables[0].Rows[i]["AddOnWidth"]);
+                        if (Convert.ToInt32(DS.Tables[0].Rows[i]["AddOnMaxLength"]) > 0)
+                            txt[i].MaxLength = Convert.ToInt32(DS.Tables[0].Rows[i]["AddOnMaxLength"]);
+                        pnlControl.Controls.Add(txt[i]);
+                        if (DS.Tables[0].Rows[i]["AddonDataType"].ToString() == "TN")
+                        {
+                            txt[i].CssClass = "NumInput";
+                        }
+                    }
+                    else if (DS.Tables[0].Rows[i]["AddonDataType"].ToString() == "TD")
+                    {
+                        cmb[i] = new DropDownList();
+                        cmb[i].ID = "ObjAddOn_" + i.ToString();
+                        cmb[i].Attributes.Add("DataType", DS.Tables[0].Rows[i]["AddonDataType"].ToString());
+                        cmb[i].Attributes.Add("Validation", DS.Tables[0].Rows[i]["AddonValidation"].ToString());
+                        cmb[i].Attributes.Add("Label", DS.Tables[0].Rows[i]["AddonLabel"].ToString());
+                        string[] strAddonValue = Convert.ToString(DS.Tables[0].Rows[i]["AddonValue"]).Split('@');
+                        cmb[i].Items.Add("Select " + DS.Tables[0].Rows[i]["AddonLabel"].ToString());
+                        cmb[i].Items[0].Value = "";
+                        Array.Sort(strAddonValue);
+                        for (int j = 0; j < strAddonValue.Length; j++)
+                        {
+                            cmb[i].Items.Add(strAddonValue[j].ToString());
+                            cmb[i].Items[j + 1].Value = strAddonValue[j].ToString();
+                        }
+                        pnlControl.Controls.Add(cmb[i]);
+                    }
+                    html2 = "";
+                    html2 = html2 + " </td>";
+                    html2 = html2 + "</tr>";
+                    lit2.Text = html2;
+
+                    pnlControl.Controls.Add(lit2);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+        }
+        finally
+        {
+            DS.Dispose();
+            SQLP = null;
+            DAL = null;
+        }
+    }
+    private void EditMode()
+    {
+        DataSet DS = new DataSet();
+        DataLayer DAL = new DataLayer();
+        SqlParameter[] SQLP = new SqlParameter[1];
+        SQLP[0] = new SqlParameter("@MemberId", SqlDbType.BigInt);
+        SQLP[0].Value = Request.QueryString["RecordId"];
+        try
+        {
+            DS = DAL.GetDataSet("MemberView", SQLP);
+            if ((int)DS.Tables[0].Rows.Count > 0)
+            {
+                lblCode.Text = "Code:  " + Convert.ToString(DS.Tables[0].Rows[0]["MemberCode"]);
+                txtLoginId.Text = Convert.ToString(DS.Tables[0].Rows[0]["MemberLoginId"]);
+                txtPassword.Attributes.Add("value", Cryptography.Decrypt(Convert.ToString(DS.Tables[0].Rows[0]["MemberPassword"])));
+                //txtConfirmPassword.Attributes.Add("value", Cryptography.Decrypt((string)DS.Tables[0].Rows[0]["MemberPassword"]));
+                txtName.Text = Convert.ToString(DS.Tables[0].Rows[0]["MemberName"]);
+                txtAddress.Text = Convert.ToString(DS.Tables[0].Rows[0]["MemberAddress"]);
+                txtPinCode.Text = Convert.ToString(DS.Tables[0].Rows[0]["PinCode"]);
+                txtTelNo.Text = Convert.ToString(DS.Tables[0].Rows[0]["TelNo"]);
+                txtMobile.Text = Convert.ToString(DS.Tables[0].Rows[0]["MobileNo"]);
+                txtEmail.Text = Convert.ToString(DS.Tables[0].Rows[0]["EmailAddress"]);
+                txtDOB.Text = ObjFunctions.FormatNullableDate(Convert.ToString(DS.Tables[0].Rows[0]["DOB"]));
+                if (Convert.ToInt16(ObjFunctions.TranslateNumber(Convert.ToString(DS.Tables[0].Rows[0]["Gender"]))) == 0)
+                    RdMale.Checked = true;
+                else if (Convert.ToInt16(ObjFunctions.TranslateNumber(Convert.ToString(DS.Tables[0].Rows[0]["Gender"]))) == 1)
+                    RdFemale.Checked = true;
+                txtfax.Text = Convert.ToString(DS.Tables[0].Rows[0]["FaxNo"]);
+                cmbCountry.SelectedValue = Convert.ToString(DS.Tables[0].Rows[0]["CountryId"]);
+                txtCompanyNm.Text = Convert.ToString(DS.Tables[0].Rows[0]["MemberCompanyName"]);
+                string strParaState = "CountryId@SMALLINT@0=" + cmbCountry.SelectedItem.Value + ",StateStatus@TINYINT@0=0";
+                FillCombo.FillDropDown("StateMasterPopulate", strParaState, cmbState, "State");
+                cmbState.SelectedValue = Convert.ToString(DS.Tables[0].Rows[0]["StateId"]);
+
+                string strParaCity = "StateId@SMALLINT@0=" + cmbState.SelectedItem.Value + ",CityStatus@TINYINT@0=0";
+                FillCombo.FillDropDown("CityMasterPopulate", strParaCity, cmbCity, "City");
+                cmbCity.SelectedValue = Convert.ToString(DS.Tables[0].Rows[0]["CityId"]);
+
+                if (Convert.ToInt16(HdnCount.Value) > 0)
+                {
+                    HdnAddOnDetailsId.Value = DS.Tables[0].Rows[0]["AddOnDetailsId"].ToString();
+                    for (int i = 0; i < 15; i++)
+                    {
+                        if (i < Convert.ToInt16(HdnCount.Value))
+                        {
+                            string ControlID = "ObjAddOn_" + i.ToString();
+                            Control ctr = Page.FindControl(ControlID);
+                            if (ctr.GetType() == typeof(TextBox))
+                                ((TextBox)ctr).Text = DS.Tables[0].Rows[0]["AddOnValue" + (i + 1).ToString()].ToString();
+                            if (ctr.GetType() == typeof(DropDownList))
+                                ((DropDownList)ctr).SelectedValue = DS.Tables[0].Rows[0]["AddOnValue" + (i + 1).ToString()].ToString();
+                        }
+                    }
+                }
+                BtnSubmit.Text = "Update";
+            }
+        }
+        catch (Exception ee)
+        {
+            ObjFunctions.AlertUser(ee.Message.ToString(), Page);
+        }
+        finally
+        {
+            SQLP = null;
+            DAL = null;
+            DS.Dispose();
+        }
+    }
+    private void FormLabel()
+    {
+        DataSet DS = new DataSet();
+        DataLayer DAL = new DataLayer();
+        SqlParameter[] SQLP = new SqlParameter[2];
+        SQLP[0] = new SqlParameter("@LanguageId", SqlDbType.TinyInt);
+        SQLP[0].Value = Convert.ToInt16(Session["LanguageId"]);
+        SQLP[1] = new SqlParameter("@AddonType", SqlDbType.VarChar, 3);
+        SQLP[1].Value = Request.QueryString["DynamicLabelType"].ToUpper();
+        try
+        {
+            DS = DAL.GetDataSet("AddonMasterDisplay", SQLP);
+            if ((int)DS.Tables[0].Rows.Count > 0)
+            {
+                for (int i = 0; i <= DS.Tables[0].Rows.Count; i++)
+                {
+                    Control ctr = Page.FindControl("Label" + (i + 1));
+                    if (ctr != null)
+                    {
+
+                        if (ctr.GetType() == typeof(Label))
+                            ((Label)ctr).Text = DS.Tables[0].Rows[i]["AddonLabel"].ToString();
+                    }
+                }
+            }
+
+
+        }
+        catch (Exception ee)
+        {
+            ObjFunctions.AlertUser(ee.Message.ToString(), Page);
+        }
+        finally
+        {
+            SQLP = null;
+            DAL = null;
+            DS.Dispose();
+        }
+    }
+    protected void cmbCountry_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        string strPara;
+        try
+        {
+            strPara = "CountryId@BIGINT@0=" + cmbCountry.SelectedItem.Value + ",StateStatus@TINYINT@0=0";
+            FillCombo.FillDropDown("StateMasterPopulate", strPara, cmbState, "State Name");
+            SetFocus(cmbState);
+            if (cmbState.Items.Count <= 2)
+            {
+                cmbState_SelectedIndexChanged(null, null);
+            }
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+        }
+    }
+    protected void cmbState_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        string strPara;
+        try
+        {
+            strPara = "StateId@BIGINT@0=" + cmbState.SelectedItem.Value + ",CityStatus@TINYINT@0=0";
+            FillCombo.FillDropDown("CityMasterPopulate", strPara, cmbCity, "City Name");
+            SetFocus(cmbCity);
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+        }
+    }
+    protected void BtnSaveAs_Click(object sender, EventArgs e)
+    {
+        PID = 0;
+        try
+        {
+            SaveData(PID);
+            BtnSaveAs.Visible = true;
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+        }
+    }
+    protected void BtnSubmit_Click(object sender, EventArgs e)
+    {
+        if (!Page.IsValid)
+            return;
+        PID = 0;
+        if (Convert.ToString(Request.QueryString["RecordId"]) != null)
+            PID = Convert.ToInt16(Request.QueryString["RecordId"]);
+        try
+        {
+            SaveData(PID);
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+        }
+    }
+    private void SaveData(Int64 MemberId)
+    {
+        Int64 ReturnId;
+        string ReturnMessage;
+        DataLayer DAL = new DataLayer();
+        DAL.BeginTransaction();
+
+        SqlParameter[] SQLP = new SqlParameter[23];
+        SQLP[0] = new SqlParameter("@MemberId", SqlDbType.BigInt);
+        SQLP[1] = new SqlParameter("@MemberTypeCode", SqlDbType.VarChar, 3);
+        SQLP[2] = new SqlParameter("@MemberLoginId", SqlDbType.NVarChar, 100);
+        SQLP[3] = new SqlParameter("@MemberPassword", SqlDbType.NVarChar, 255);
+        SQLP[4] = new SqlParameter("@MemberName", SqlDbType.NVarChar, 100);
+        SQLP[5] = new SqlParameter("@MemberCompanyName", SqlDbType.NVarChar, 100);
+        SQLP[6] = new SqlParameter("@MemberAddress", SqlDbType.NVarChar, 255);
+        SQLP[7] = new SqlParameter("@CountryId", SqlDbType.BigInt);
+        SQLP[8] = new SqlParameter("@StateId", SqlDbType.BigInt);
+        SQLP[9] = new SqlParameter("@CityId", SqlDbType.BigInt);
+        SQLP[10] = new SqlParameter("@PinCode", SqlDbType.NVarChar, 50);
+        SQLP[11] = new SqlParameter("@TelNo", SqlDbType.NVarChar, 70);
+        SQLP[12] = new SqlParameter("@MobileNo", SqlDbType.NVarChar, 70);
+        SQLP[13] = new SqlParameter("@FaxNo", SqlDbType.NVarChar, 70);
+        SQLP[14] = new SqlParameter("@EmailAddress", SqlDbType.NVarChar, 70);
+        SQLP[15] = new SqlParameter("@MemberStatus", SqlDbType.TinyInt);
+        SQLP[16] = new SqlParameter("@Gender", SqlDbType.TinyInt);
+        SQLP[17] = new SqlParameter("@OtherState", SqlDbType.NVarChar, 70);
+        SQLP[18] = new SqlParameter("@OtherCity", SqlDbType.NVarChar, 70);
+        SQLP[19] = new SqlParameter("@DOB", SqlDbType.VarChar, 50);
+        SQLP[20] = new SqlParameter("@LanguageId", SqlDbType.TinyInt);
+        SQLP[21] = new SqlParameter("@ReturnMessage", SqlDbType.VarChar, 100);
+        SQLP[21].Direction = ParameterDirection.Output;
+        SQLP[22] = new SqlParameter("@ReturnId", SqlDbType.BigInt);
+        SQLP[22].Direction = ParameterDirection.Output;
+
+        SQLP[0].Value = MemberId;
+        SQLP[1].Value = Request.QueryString["Type"].ToString();
+        SQLP[2].Value = txtLoginId.Text.Trim();
+        SQLP[3].Value = Cryptography.Encrypt(txtPassword.Text.Trim());
+        SQLP[4].Value = txtName.Text.Trim();
+        SQLP[5].Value = txtCompanyNm.Text.Trim();
+        SQLP[6].Value = txtAddress.Text.Trim();
+        SQLP[7].Value = Convert.ToInt64(cmbCountry.SelectedItem.Value);
+        SQLP[8].Value = cmbState.SelectedItem.Value;
+        SQLP[9].Value = Convert.ToInt64(cmbCity.SelectedItem.Value);
+        SQLP[10].Value = txtPinCode.Text.Trim();
+        SQLP[11].Value = txtTelNo.Text.Trim();
+        SQLP[12].Value = txtMobile.Text.Trim();
+        SQLP[13].Value = txtfax.Text.Trim();
+        SQLP[14].Value = txtEmail.Text.Trim();
+        SQLP[15].Value = 0;
+
+        if (RdMale.Checked == true)
+            SQLP[16].Value = 0;
+        else
+            SQLP[16].Value = 1;
+
+        SQLP[17].Value = "";
+        SQLP[18].Value = "";
+        SQLP[19].Value = Convert.ToString(Request.Form["txtDOB"]);
+        SQLP[20].Value = Convert.ToInt16(Session["LanguageId"]);
+        SQLP[21].Value = "";
+        SQLP[22].Value = 0;
+        try
+        {
+            DAL.ExecuteSP("MemberManage", SQLP, out ReturnMessage, out ReturnId);
+            if (ReturnId == 0)
+            {
+                ObjFunctions.AlertUser(ReturnMessage, Page);
+                SetFocus(txtName);
+                DAL.RollBackTransaction();
+                return;
+            }
+            if (HdnCount.Value != "0")
+            {
+                int ErrFlag = SaveAddOnData(ReturnId, DAL, MemberId);
+                if (ErrFlag == 1)
+                {
+                    DAL.RollBackTransaction();
+                    return;
+                }
+            }
+            DAL.CommitTransaction();
+            Session["REFMSG"] = ReturnMessage;
+            BtnSubmit.Text = "Save";
+
+            if (Request.QueryString["MODE"] == "EDIT")
+                Response.Redirect(Session["PageAdd"].ToString() + "&MODE=EDIT&RecordId=" + ReturnId);
+            else
+                Response.Redirect(Session["PageAdd"].ToString());
+            //Response.Redirect("MemThankU.aspx");
+        }
+        catch (Exception ex)
+        {
+            ObjFunctions.AlertUser(ex.Message.ToString(), Page);
+            DAL.RollBackTransaction();
+            return;
+        }
+        finally
+        {
+            SQLP = null;
+            DAL = null;
+        }
+    }
+    private int SaveAddOnData(Int64 ProductId, DataLayer DAL, Int64 Mode)
+    {
+        int ErrorFlag = 0;
+        Int64 ReturnId = 0;
+        string ReturnMessage = "";
+
+        SqlParameter[] SQLP = new SqlParameter[20];
+        SQLP[0] = new SqlParameter("@AddOnDetailsId", SqlDbType.BigInt);
+        SQLP[1] = new SqlParameter("@AddonType", SqlDbType.VarChar, 3);
+        SQLP[2] = new SqlParameter("@RecordId", SqlDbType.BigInt);
+        SQLP[3] = new SqlParameter("@AddOnValue1", SqlDbType.NVarChar, 100);
+        SQLP[4] = new SqlParameter("@AddOnValue2", SqlDbType.NVarChar, 100);
+        SQLP[5] = new SqlParameter("@AddOnValue3", SqlDbType.NVarChar, 100);
+        SQLP[6] = new SqlParameter("@AddOnValue4", SqlDbType.NVarChar, 100);
+        SQLP[7] = new SqlParameter("@AddOnValue5", SqlDbType.NVarChar, 100);
+        SQLP[8] = new SqlParameter("@AddOnValue6", SqlDbType.NVarChar, 100);
+        SQLP[9] = new SqlParameter("@AddOnValue7", SqlDbType.NVarChar, 100);
+        SQLP[10] = new SqlParameter("@AddOnValue8", SqlDbType.NVarChar, 100);
+        SQLP[11] = new SqlParameter("@AddOnValue9", SqlDbType.NVarChar, 100);
+        SQLP[12] = new SqlParameter("@AddOnValue10", SqlDbType.NVarChar, 100);
+        SQLP[13] = new SqlParameter("@AddOnValue11", SqlDbType.NVarChar, 100);
+        SQLP[14] = new SqlParameter("@AddOnValue12", SqlDbType.NVarChar, 100);
+        SQLP[15] = new SqlParameter("@AddOnValue13", SqlDbType.NVarChar, 100);
+        SQLP[16] = new SqlParameter("@AddOnValue14", SqlDbType.NVarChar, 100);
+        SQLP[17] = new SqlParameter("@AddOnValue15", SqlDbType.NVarChar, 100);
+        SQLP[18] = new SqlParameter("@ReturnMessage", SqlDbType.VarChar, 100);
+        SQLP[18].Direction = ParameterDirection.Output;
+        SQLP[19] = new SqlParameter("@ReturnId", SqlDbType.BigInt);
+        SQLP[19].Direction = ParameterDirection.Output;
+
+        if (Mode == 0)
+            SQLP[0].Value = 0;
+        else
+            SQLP[0].Value = ObjFunctions.TranslateNumber(HdnAddOnDetailsId.Value);
+        SQLP[1].Value = Request.QueryString["Type"].ToString();
+        SQLP[2].Value = ProductId;
+
+        for (int i = 0; i < 15; i++)
+        {
+            if (i < Convert.ToInt16(HdnCount.Value))
+            {
+                string ControlID = "ObjAddOn_" + i.ToString();
+                Control ctr = Page.FindControl(ControlID);
+                if (ctr.GetType() == typeof(TextBox))
+                    SQLP[i + 3].Value = ((TextBox)ctr).Text;
+                if (ctr.GetType() == typeof(DropDownList))
+                    SQLP[i + 3].Value = ((DropDownList)ctr).SelectedItem.Value;
+                //SQLP[i + 3].Value = Request.Form["ObjAddOn_" + i.ToString()];
+            }
+            else
+                SQLP[i + 3].Value = "";
+        }
+
+        SQLP[18].Value = "";
+        SQLP[19].Value = 0;
+
+        try
+        {
+            DAL.ExecuteSP("AddOnDetailsManage", SQLP, out ReturnMessage, out ReturnId);
+            if (ReturnId == 0)
+            {
+                ErrorFlag = 1;
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "jsCall", "alert('" + ReturnMessage + "');", true);
+                return ErrorFlag;
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorFlag = 1;
+            ScriptManager.RegisterStartupScript(Page, Page.GetType(), "jsCall", "alert('" + ex.Message.ToString() + "')", true);
+            return ErrorFlag;
+        }
+        finally
+        {
+            SQLP = null;
+            DAL = null;
+        }
+        return ErrorFlag;
+
+    }
+    protected void chkStatus_CheckedChanged(object sender, EventArgs e)
+    {
+        if (chkStatus.Checked == true)
+            chkStatus.Text = "Active";
+        else
+            chkStatus.Text = "Not Active";
+    }
+    protected void BtnReset_Click(object sender, EventArgs e)
+    {
+        Response.Redirect(Session["PageAdd"].ToString());
+    }
+}

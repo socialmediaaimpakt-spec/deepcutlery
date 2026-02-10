@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="8" virtualPath="/DeepMetalCode/global.asax" hash="259e43f5" filehash="fffff193aa4ae074" flags="150000" assembly="App_global.asax" type="ASP.global_asax">
+    <filedeps>
+        <filedep name="/DeepMetalCode/global.asax" />
+    </filedeps>
+</preserve>

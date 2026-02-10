@@ -1,0 +1,142 @@
+﻿<%@ master language="C#" autoeventwireup="true" inherits="deepmetal, App_Web_deepmetal.master.cdcab7d2" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<%@ Register TagName="Top" TagPrefix="ucTop" Src="UserControl/ucTop.ascx" %>
+<%--<%@ Register TagName="Help" TagPrefix="ucHelp" Src="~/UserControl/ucHelp.ascx" %>--%>
+<%@ Register TagName="Bottom" TagPrefix="ucBottom" Src="UserControl/ucBottom.ascx" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <meta charset="utf-8">
+    <!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>..:: Deep Stainless Steel Cutlery ::..</title>
+<head id="Head1" runat="server">
+
+    <!-- Favicons Icon -->
+    <link rel="icon" href="images/favicon.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+    <!-- Mobile Specific -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <!-- CSS Style -->
+    <!--<link rel="stylesheet" href="Include/animate.css" type="text/css">-->
+    <link rel="stylesheet" href="Include/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="Include/slider.css" type="text/css" />
+    <link rel="stylesheet" href="Include/owl.carousel.css" type="text/css" />
+    <link rel="stylesheet" href="Include/owl.theme.css" type="text/css" />
+    <link rel="stylesheet" href="Include/font-awesome.css" type="text/css" />
+    <link rel="stylesheet" href="Include/Frontstyle.css" type="text/css" />
+    <link rel="stylesheet" href="Include/lightbox.css" type="text/css" />
+    <script type="text/javascript" src="js/email.js"></script>
+    <script type="text/javascript" src="Include/Frontjs_functions.js"></script>
+
+    <!-- Google Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Bitter:400,700,400italic' rel='stylesheet'
+        type='text/css'>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+<%--    <script type="text/javascript">
+
+        function pageLoad(sender, args) {
+            document.getElementById("ctl00_divHeight").value = document.getElementById("ctl00_divPage").clientHeight;
+
+        }
+
+    </script>--%>
+</head>
+<body class="cms-index-index" onload="init();">
+    <div id="loading" style="position: absolute; width: 100%; text-align: center; top: 175px;">
+        <img src="Images/loading.gif" alt="" border="0" />
+    </div>
+
+    <script>
+        var ld = (document.all);
+        var ns4 = document.layers;
+        var ns6 = document.getElementById && !document.all;
+        var ie4 = document.all;
+        if (ns4)
+            ld = document.loading;
+        else if (ns6)
+            ld = document.getElementById("loading").style;
+        else if (ie4)
+            ld = document.all.loading.style;
+        function init() {
+            if (typeof (Sys) !== 'undefined' && Sys.Browser.agent === Sys.Browser.InternetExplorer && Sys.Browser.version === 10) {
+                Sys.WebForms.PageRequestManager.getInstance()._onFormElementActive = function Sys$WebForms$PageRequestManager$_onFormElementActive(element, offsetX, offsetY) {
+                    if (element.disabled) { return; }
+                    this._activeElement = element;
+                    this._postBackSettings = this._getPostBackSettings(element, element.name);
+                    if (element.name) {
+                        var tagName = element.tagName.toUpperCase();
+                        if (tagName === 'INPUT') {
+                            var type = element.type;
+                            if (type === 'submit') {
+                                this._additionalInput = encodeURIComponent(element.name) + '=' + encodeURIComponent(element.value);
+                            }
+                            else if (type === 'image') {
+                                this._additionalInput = encodeURIComponent(element.name) + '.x=' + Math.floor(offsetX) + '&' + encodeURIComponent(element.name) + '.y=' + Math.floor(offsetY);
+                            }
+                        }
+                        else if ((tagName === 'BUTTON') && (element.name.length !== 0) && (element.type === 'submit')) {
+                            this._additionalInput = encodeURIComponent(element.name) + '=' + encodeURIComponent(element.value);
+                        }
+                    }
+                };
+            }
+
+            if (ns4) { ld.visibility = "hidden"; }
+            else if (ns6 || ie4) ld.display = "none";
+        }
+    </script>
+
+    <form id="form1" runat="server">
+    <asp:ToolkitScriptManager runat="Server" EnablePartialRendering="true" ID="ScriptManager1" />
+    <asp:UpdatePanel ID="Update" runat="server" UpdateMode="Conditional">
+        <ContentTemplate>
+            <div class="page" id="divPage">
+          <%--  <asp:HiddenField ID="divHeight" runat="server" Value="" />--%>
+                <ucTop:Top ID="top1" runat="server" />
+                <!-- Slider -->
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+ 
+                <!-- Footer -->
+                <ucBottom:Bottom ID="bottom1" runat="server" />
+                <!-- End Footer -->
+            </div>
+           <%--<ucHelp:Help ID="help1" runat="server" />--%>
+             <script type="text/javascript" src="js/lightbox-plus-jquery.min.js"></script>
+
+    <!-- JavaScript -->
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+
+    <script type="text/javascript" src="js/parallax.js"></script>
+
+    <script type="text/javascript" src="js/common.js"></script>
+
+    <script type="text/javascript" src="js/slider.js"></script>
+
+    <script type="text/javascript" src="js/owl.carousel.min.js"></script>
+
+    <script type="text/javascript">
+    //<![CDATA[
+	jQuery(function() {
+		jQuery(".slideshow").cycle({
+			fx: 'scrollHorz', easing: 'easeInOutCubic', timeout: 10000, speedOut: 800, speedIn: 800, sync: 1, pause: 1, fit: 0, 			pager: '#home-slides-pager',
+			prev: '#home-slides-prev',
+			next: '#home-slides-next'
+		});
+	});
+    //]]>
+    </script>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+    </form>
+</body>
+</html>

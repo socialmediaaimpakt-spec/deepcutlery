@@ -1,0 +1,539 @@
+.menu
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #20a8f9;
+}
+body
+{
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+.red
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #FF0033;
+}
+.main
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #FFFFFF;
+}
+
+.submit
+{
+	background-image: url(../Images/login1.jpg);
+	height: 29px;
+	width: 74px;
+	border-top-width: 0px;
+	border-right-width: 0px;
+	border-bottom-width: 0px;
+	border-left-width: 0px;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: none;
+	border-left-style: none;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: bold;
+	color: #FFFFFF;
+}
+
+.blue
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #7bc2ff;
+	font-weight: bold;
+}
+.blue A:link
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #7bc2ff;
+	font-weight: bold;
+}
+.blue A:visited
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #7bc2ff;
+	font-weight: bold;
+}
+.blue A:hover
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #7bc2ff;
+	font-weight: bold;
+}
+.blue A:active
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #7bc2ff;
+	font-weight: bold;
+}
+#menu A:link
+{
+	text-decoration: none;
+	font-family: Verdana;
+	font-weight: bold;
+	color: Black;
+}
+
+#menu A:visited
+{
+	cursor: pointer;
+	color: Black;
+	text-decoration: none;
+	font-family: Verdana;
+	font-weight: bold;
+}
+#menu A:hover
+{
+	cursor: pointer;
+	color: #0675da;
+	text-decoration: none;
+	font-family: Verdana;
+	font-weight: bold;
+}
+#menu A:active
+{
+	cursor: pointer;
+	color: Black;
+	text-decoration: underline;
+	font-family: Verdana;
+	font-weight: bold;
+}
+
+A:link
+{
+	font: 11px verdana;
+	color: Black;
+	text-decoration: none;
+}
+A:hover
+{
+	font: 11px verdana;
+	color: Blue;
+	text-decoration: underline;
+}
+A:visited
+{
+	font: 11px verdana;
+	color: Black;
+	text-decoration: none;
+}
+A:active
+{
+	font: 11px verdana;
+	color: Black;
+	text-decoration: none;
+}
+.rowbg1
+{
+	background-color: #f6f6f6;
+	height: 30px;
+}
+
+.text
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #6d6d6d;
+}
+
+.heading2
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	font-weight: bold;
+	color: #186ab4;
+}
+
+.heading1
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 22px;
+	font-weight: bold;
+	color: #0675da;
+}
+
+a:visited
+{
+	text-decoration: none;
+}
+.table
+{
+	background-color: #dff3ff;
+}
+
+a:hover
+{
+	text-decoration: none;
+}
+a:active
+{
+	text-decoration: none;
+}
+
+.DGR_ITEM
+{
+	font-weight: normal;
+	font-size: 11px;
+	width: 100%;
+	cursor: default;
+	color: black;
+	font-family: Tahoma,Arial, Verdana, Helvetica, sans-serif;
+	height: 20px;
+	background-color: #E0E4EA;
+	text-align: left;
+	border-color: #E0E4EA;
+}
+.DGR_HEADER
+{
+	font-weight: bold;
+	font-size:11px;
+	vertical-align: baseline;
+	cursor: default;
+	color: white;
+	font-family: Verdana;
+	background-color: #4a7fcd;
+	text-align: center;
+	text-decoration: none;
+	vertical-align:middle;
+}
+.DGR_HEADER A:link
+{
+	font-weight: bold;
+	font-size:11px;
+	color: White;
+	text-decoration: none;
+}
+.DGR_HEADER A:visited
+{
+	font-weight: bold;
+	font-size:11px;
+	color: White;
+	text-decoration: none;
+}
+
+.DGR_HEADER A:active
+{
+	font-weight: bold;
+	font-size:11px;
+	text-decoration: underline;
+	color: #3300ff;
+}
+
+.DGR_HEADER A:hover
+{
+	font-weight: bold;
+	font-size:11px;
+	color: Black;
+}
+.DGR_ALTERNATE
+{
+	font-weight: normal;
+	font-size: 11px;
+	width: 100%;
+	cursor: default;
+	color: black;
+	font-family: Tahoma,Arial, Verdana, Helvetica, sans-serif;
+	height: 20px;
+	background-color: White;
+	text-align: left;
+	border-color: White;
+}
+.GRIDTITLE
+{
+	background-color: #E7E7FF;
+	color: Black;
+	text-align: center;
+}
+.hiddencol
+{
+	display: none;
+}
+
+.tablebg
+{
+	background-color: #D7DADF;
+	color: Black;
+	vertical-align: middle;
+	font-size: 11px;
+	font-family: verdana;
+	word-spacing: normal;
+	letter-spacing: normal;
+	text-transform: none;
+}
+.tablebg1
+{
+	background-color: #D7DADF;
+	color: Black;
+	border:1px;
+	vertical-align: middle;
+	font-size: 11px;
+	font-family: verdana;
+	word-spacing: normal;
+	letter-spacing: normal;
+	text-transform: none;
+	height: 12px;
+	
+}
+.tableInnerTr
+{
+	font-weight: normal;
+	color: #000000;
+	background-color: #ffffff;
+}
+.MsgBox
+{
+	padding-right: 0px;
+	padding-left: 0px;
+	padding-bottom: 0px;
+	padding-top: 0px;
+	width: 80%;
+	text-align: center;
+	vertical-align: middle;
+	border-right-width: 0px;
+	border-top-width: 0px;
+	border-bottom-width: 0px;
+	border-bottom-width: 0px;
+	height: 35px;
+}
+.OperationMessage
+{
+	font-weight: bold;
+	font-size: 11px;
+	border-left-color: silver;
+	border-bottom-color: silver;
+	text-transform: capitalize;
+	width: 300px;
+	color: black;
+	border-top-style: groove;
+	border-top-color: silver;
+	font-family: Verdana;
+	border-right-style: groove;
+	border-left-style: groove;
+	list-style-type: circle;
+	height: 27px;
+	background-color: #D7DADF;
+	text-align: center;
+	text-decoration: underline blink;
+	border-right-color: silver;
+	border-bottom-style: groove;
+}
+.ShowHand
+{
+	cursor: hand;
+}
+#AddEditMenu .itm0
+{
+	width: auto;
+}
+#AddEditMenu .itm
+{
+	padding-right: 0px;
+	padding-left: 0px;
+	background: #ffffff;
+	padding-bottom: 2px;
+	font: 9px verdana, tahoma, arial, sans-serif;
+	vertical-align: top;
+	width: 80px;
+	cursor: pointer;
+	padding-top: 2px;
+	text-align: center;
+}
+#AddEditMenu .itm1
+{
+	padding-right: 0px;
+	padding-left: 0px;
+	background: #e2e2e2;
+	padding-bottom: 2px;
+	font: 9px verdana, tahoma, arial, sans-serif;
+	vertical-align: top;
+	width: 80px;
+	cursor: pointer;
+	padding-top: 2px;
+	text-align: center;
+}
+#AddEditMenu .itm2
+{
+	background: #e2e2e2;
+}
+#AddEditMenu .sep
+{
+	background: #eeeeee;
+	width: 2px;
+}
+#AddEditMenu A:link
+{
+	font: 9px verdana, tahoma, arial, sans-serif;
+	color: Black;
+	text-decoration: none;
+}
+
+#AddEditMenu A:visited
+{
+	font: 9px verdana;
+	color: Black;
+	text-decoration: none;
+}
+#AddEditMenu A:hover
+{
+	font-weight: bolder;
+	cursor: pointer;
+	color: Black;
+	text-decoration: none;
+}
+
+.MenuLeft
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #20a8f9;
+}
+
+.MenuLeft A:link
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #20a8f9;
+}
+.MenuLeft A:visited
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #20a8f9;
+}
+.MenuLeft A:hover
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #20a8f9;
+}
+.MenuLeft A:active
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #20a8f9;
+}
+.tab1 {
+	width:164px; PADDING-RIGHT: 0px; font-size:11px; font-weight:bold; PADDING-LEFT: 0px; PADDING-BOTTOM: 8px; CURSOR: hand; COLOR: #000000; font-family: Verdana; PADDING-TOP: 8px; TEXT-ALIGN: center ; TEXT-DECORATION: none; 
+}
+
+.tab2 {
+	width:164px; PADDING-RIGHT: 0px; font-size:11px; font-weight:bold; PADDING-LEFT: 0px; PADDING-BOTTOM: 8px; CURSOR: hand; COLOR: #000000; font-family: Verdana; PADDING-TOP: 8px; TEXT-ALIGN: center ; TEXT-DECORATION: none; background-image: url(../Images/tab1.gif);
+}
+.tab3 {
+	width:164px; PADDING-RIGHT: 0px; font-size:11px; font-weight:bold; PADDING-LEFT: 0px; PADDING-BOTTOM: 8px; CURSOR: hand; COLOR: #FFFFFF; font-family: Verdana; PADDING-TOP: 8px; TEXT-ALIGN: center ; TEXT-DECORATION: none; background-image: url(../Images/tab3.gif);
+}
+
+.numInput
+{
+	text-align: right;
+}
+
+.WindowsStyle .ajax__combobox_inputcontainer .ajax__combobox_textboxcontainer input
+{
+	margin: 0;
+	border: solid 1px #7F9DB9;
+	border-right: 0px none;
+	padding: 1px 0px 0px 1px;
+	font-size: 14px;
+	height: 21px;
+	top:-4px;
+	position: relative;
+}
+.WindowsStyle .ajax__combobox_inputcontainer .ajax__combobox_buttoncontainer button
+{
+	margin: 0;
+	padding: 0;
+	background-image: url(../Images/windows-arrow.jpg);
+	background-position: top left;
+	border: 0px none;
+	top:-4px;
+	position: relative;
+}
+.WindowsStyle .ajax__combobox_itemlist
+{
+	margin: 0;
+	padding: 0;
+	border-color: #7F9DB9;
+	font-size: 13px;
+	margin-top:-2px;
+	padding-bottom: 2px;
+	position: relative;
+}
+.ImageStyle1
+{
+	background-color:Red;
+	font-size: 14px;
+	height: 60px;
+	position: relative;
+}
+.ImageStyle .AFUImage_ctl00 .AFUImage_ctl01 .AFUImage_ctl02 input
+{
+	background-color:Red;
+	font-size: 14px;
+	height: 60px;
+	position: relative;
+}
+.FileUploadClass 
+{
+	height:24px;
+    display:inline-block;
+    border: Dotted 2px Brown;
+}
+    
+
+.chkTxt
+{
+	color: Black;
+	font-size: 11px;
+	font-family: verdana;
+	word-spacing: normal;
+	letter-spacing: normal;
+	text-transform: none;
+}
+.RptText
+{
+	font-size: 13px;
+	font-family: verdana;
+	word-spacing: normal;
+	letter-spacing: normal;
+	text-transform: none;
+}
+.collapsePanel {
+	
+	background-color:white;
+	overflow:hidden;
+	
+}
+
+.collapsePanelHeader{
+	width:100%;
+	height:30px;
+	background-image: url(../Images/bg-menu-main.png);
+	background-repeat:repeat-x;
+	color:#FFF;
+	font-weight:bold;
+}
+
+#master_content .collapsePanelHeader a {color:#FFF;}
+#master_content .collapsePanelHeader a:hover {text-decoration:none;background:none;}
+
